@@ -28,7 +28,9 @@ Google Driveの音源を、iPhone・Androidのブラウザで聴くためのア�
 
 ## 実行環境と開発
 
-Node.js **24.22.1以上・25未満**を使用します。Vercelのビルド・Functionsも24系です。
+Node.js **24.24.0以上・25未満**を使用します。Vercelのビルド・Functionsも24系です。
+
+直近のパッチ確認とPWAアイコンの変更は [2026-12-13の確認記録](docs/SECURITY-PATCHES-20261213.md) を参照してください。
 
 ```sh
 npm ci
