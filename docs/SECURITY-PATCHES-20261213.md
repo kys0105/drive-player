@@ -12,6 +12,8 @@
 
 `npm update`と、`--force`を使わない`npm audit fix`で互換範囲内の依存経路を修正した。`cross-spawn`は7.0.6から7.1.2、`typescript-eslint`は8.72.0から8.75.0へ更新した。
 
+GitHubのmainには`cross-spawn` 2件、`glob` 1件、`minimatch` 1件のDependabot警告も確認した。この変更のlockfileでは該当する影響バージョンを更新・除去している。mainへの反映後に警告の再評価を確認する。
+
 `googleapis`本体は159.0.0を維持する。`googleapis-common`は許可された8系の範囲で8.0.3から8.0.1へ解決され、固定されていた古い`gaxios` 7.1.3と、そこから続く`rimraf` / `glob` / `minimatch`の経路が除去された。安全な既存`gaxios` 7.3.1へ統合されている。「全ライブラリを最新版へ上げた」という変更ではない。
 
 Vite 8、Google APIs 191、MUI 9、ESLint 10などのメジャー移行は今回のパッチに含めない。ESLint 9はインストール時にサポート終了の警告が出るため、プラグインの対応を含む開発ツール更新は別途検討する。
