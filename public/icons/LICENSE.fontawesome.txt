@@ -1,0 +1,19 @@
+Music glyph: Font Awesome Free 7.3.1, Classic Solid "music"
+Copyright 2026 Fonticons, Inc. https://fontawesome.com
+
+Source SVG:
+https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/solid/music.svg
+
+The glyph is licensed under Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+Font Awesome license: https://fontawesome.com/license/free
+
+The original glyph path is retained. Changes consist of white fill, scaling,
+placement and an application-colour background. app-icon.svg and the derived
+icon-192.png, icon-512.png, icon-maskable-512.png and apple-touch-icon.png
+include this adapted glyph. No Font Awesome font, JavaScript runtime, or Pro
+icon is included.
+
+Regenerate the PNGs from app-icon.svg using scripts/generate-pwa-icons.mjs and
+an existing sharp installation. The normal icons retain rounded corners;
+the Android maskable and Apple touch images have opaque, full-bleed backgrounds.

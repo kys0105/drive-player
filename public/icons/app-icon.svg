@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#fa385f"/><path d="M215 143v206c0 32-27 56-62 56-32 0-52-19-52-44s24-48 56-48c9 0 16 1 23 4V174l213-39v183c0 32-28 56-62 56-32 0-52-19-52-44s24-48 56-48c9 0 16 1 23 4V175z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->
+  <!-- Original music glyph; adapted only by scale, placement, white fill and the app background. -->
+  <rect width="512" height="512" rx="112" fill="#fa385f"/>
+  <svg x="104" y="104" width="304" height="304" viewBox="0 0 480 480" fill="#fff">
+    <path d="M468 7c7.6 6.1 12 15.3 12 25l0 304c0 44.2-43 80-96 80s-96-35.8-96-80 43-80 96-80c11.2 0 22 1.6 32 4.6l0-116.7-224 49.8 0 206.3c0 44.2-43 80-96 80s-96-35.8-96-80 43-80 96-80c11.2 0 22 1.6 32 4.6L128 96c0-15 10.4-28 25.1-31.2l288-64c9.5-2.1 19.4 .2 27 6.3z"/>
+  </svg>
+</svg>
