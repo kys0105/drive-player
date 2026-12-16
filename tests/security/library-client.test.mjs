@@ -100,7 +100,7 @@ async function renderLibrary({ catalogs = new Map(), saved = [], online = false,
   };
 }
 
-const orderedTitles = ['紐', 'anchor', 'noah', 'ほしを継ぐもの', '4 Lib Isl', 'flowers3', 'milkomeda', 'ghost', '砂', '螺旋とは', 'Impulse'];
+const orderedTitles = ['紐', 'anchor', 'noah', 'ほしを継ぐもの', '4 Lib Isl', 'flowers3', 'milkomeda', 'From Our Golden Days', 'ghost', '砂', '螺旋とは', 'Impulse'];
 const orderKey = albumId => `drive-player.order.test-scope-1234567890.${albumId}`;
 const legacyOrderKey = 'drive-player.order.test-scope-1234567890';
 function songs(titles, albumId = 'album_A') {
@@ -108,7 +108,7 @@ function songs(titles, albumId = 'album_A') {
 }
 function titlesOf(hook) { return Array.from(hook.current.tracks, track => track.title); }
 
-test('a new online library follows the shared album order and includes Impulse only when present', async () => {
+test('a new online library follows the shared album order including From Our Golden Days', async () => {
   const received = songs([...orderedTitles].reverse());
   const hook = await renderLibrary({ online: true, remoteCatalogs: new Map([['album_A', received]]) });
   try {
@@ -120,20 +120,21 @@ test('a new online library follows the shared album order and includes Impulse o
   } finally { hook.dispose(); }
 });
 
-test('a cached offline album uses the shared order without creating a missing Impulse track', async () => {
-  const available = orderedTitles.filter(title => title !== 'Impulse');
+test('a cached offline album uses the shared order without creating missing newer tracks', async () => {
+  const available = orderedTitles.filter(title => title !== 'Impulse' && title !== 'From Our Golden Days');
   const hook = await renderLibrary({ catalogs: new Map([['album_A', songs([...available].reverse())]]) });
   try {
     assert.deepEqual(titlesOf(hook), available);
     assert.equal(hook.current.tracks.length, 10);
     assert.equal(hook.current.tracks.some(track => track.title === 'Impulse'), false);
+    assert.equal(hook.current.tracks.some(track => track.title === 'From Our Golden Days'), false);
     assert.equal(hook.fixture.albumRequests, 0);
     assert.equal(hook.fixture.catalogRequests, 0);
   } finally { hook.dispose(); }
 });
 
 test('manual song IDs stay first while newly available songs follow the shared default order', async () => {
-  const manual = JSON.stringify(['song-7', 'song-2']);
+  const manual = JSON.stringify(['song-8', 'song-2']);
   const hook = await renderLibrary({
     online: true,
     remoteCatalogs: new Map([['album_A', songs([...orderedTitles].reverse())]]),
@@ -163,8 +164,8 @@ test('a manual album preference never changes another album or another authentic
       ['album_B', songs(['noah', 'ghost', '紐'], 'album_B')],
     ]),
     preferences: new Map([
-      [orderKey('album_A'), JSON.stringify(['song-7', 'song-0'])],
-      ['drive-player.order.some-other-scope.album_B', JSON.stringify(['song-2', 'song-7', 'song-0'])],
+      [orderKey('album_A'), JSON.stringify(['song-8', 'song-0'])],
+      ['drive-player.order.some-other-scope.album_B', JSON.stringify(['song-2', 'song-8', 'song-0'])],
     ]),
   });
   try {
@@ -178,7 +179,7 @@ test('a manual album preference never changes another album or another authentic
 });
 
 test('legacy manual order migrates only to the default album and leaves other albums on the shared default', async () => {
-  const legacy = JSON.stringify(['song-7', 'song-2']);
+  const legacy = JSON.stringify(['song-8', 'song-2']);
   const hook = await renderLibrary({
     catalogs: new Map([
       ['album_A', songs(['noah', 'ghost', '紐'])],

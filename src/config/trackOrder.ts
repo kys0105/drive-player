@@ -9,6 +9,7 @@ export const preferredTitles = [
   '4 Lib Isl',
   'flowers3',
   'milkomeda',
+  'From Our Golden Days',
   'ghost',
   '砂',
   '螺旋とは',
